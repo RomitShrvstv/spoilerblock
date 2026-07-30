@@ -1,0 +1,17 @@
+export const PHRASES: string[] = [
+  "Meow-saved you from that spoiler!",
+  "Paws-itively no spoilers here!",
+  "This cat blocked a spoiler for you!",
+  "You're welcome, hooman.",
+  "Spoiler? Not on my watch!",
+  "Purr-fectly spoiler-free zone!",
+  "A sneaky cat hid this spoiler!",
+  "Trust the cat, not the post.",
+  "Nine lives, zero spoilers.",
+  "Plot twist: you didn't see that coming!",
+  "Cat's got your spoiler!",
+  "Feline fine without that spoiler!",
+  "Whiskers of wisdom: stay unspoiled.",
+  "This content is under cat protection.",
+  "No spoilers, only purrs.",
+];
