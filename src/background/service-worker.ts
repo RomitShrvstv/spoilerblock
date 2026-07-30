@@ -19,10 +19,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     chrome.permissions.request(
       {
         origins: [
-          "*://twitter.com/*",
-          "*://x.com/*",
-          "*://reddit.com/*",
-          "*://instagram.com/*",
+          "*://*.twitter.com/*",
+          "*://*.x.com/*",
+          "*://*.reddit.com/*",
+          "*://*.instagram.com/*",
         ],
       },
       (granted) => {

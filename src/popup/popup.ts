@@ -70,10 +70,10 @@ async function handleAgree(): Promise<void> {
   } catch {
     const granted = await chrome.permissions.request({
       origins: [
-        "*://twitter.com/*",
-        "*://x.com/*",
-        "*://reddit.com/*",
-        "*://instagram.com/*",
+        "*://*.twitter.com/*",
+        "*://*.x.com/*",
+        "*://*.reddit.com/*",
+        "*://*.instagram.com/*",
       ],
     });
 

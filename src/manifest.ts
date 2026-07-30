@@ -8,9 +8,13 @@ const manifest: ManifestV3Export = {
   permissions: ["storage", "scripting"],
   optional_host_permissions: [
     "*://twitter.com/*",
+    "*://*.twitter.com/*",
     "*://x.com/*",
+    "*://*.x.com/*",
     "*://reddit.com/*",
+    "*://*.reddit.com/*",
     "*://instagram.com/*",
+    "*://*.instagram.com/*",
   ],
   action: {
     default_popup: "src/popup/popup.html",
@@ -33,17 +37,17 @@ const manifest: ManifestV3Export = {
   },
   content_scripts: [
     {
-      matches: ["*://twitter.com/*", "*://x.com/*"],
+      matches: ["*://twitter.com/*", "*://x.com/*", "*://*.twitter.com/*", "*://*.x.com/*"],
       js: ["src/content/twitter.ts"],
       run_at: "document_idle",
     },
     {
-      matches: ["*://reddit.com/*"],
+      matches: ["*://reddit.com/*", "*://www.reddit.com/*", "*://new.reddit.com/*", "*://old.reddit.com/*", "*://sh.reddit.com/*"],
       js: ["src/content/reddit.ts"],
       run_at: "document_idle",
     },
     {
-      matches: ["*://instagram.com/*"],
+      matches: ["*://instagram.com/*", "*://www.instagram.com/*"],
       js: ["src/content/instagram.ts"],
       run_at: "document_idle",
     },
@@ -51,15 +55,24 @@ const manifest: ManifestV3Export = {
   web_accessible_resources: [
     {
       resources: [
-        "public/images/cats/cat-1.png",
-        "public/images/cats/cat-2.png",
-        "public/images/cats/cat-3.png",
-        "public/images/cats/cat-4.png",
-        "public/images/cats/cat-5.png",
-        "public/images/cats/cat-6.png",
-        "public/images/cats/sad-cat.png",
+        "public/images/cats/cat-1.gif",
+        "public/images/cats/cat-2.gif",
+        "public/images/cats/cat-3.gif",
+        "public/images/cats/cat-4.gif",
+        "public/images/cats/cat-5.gif",
+        "public/images/cats/cat-6.gif",
+        "public/images/cats/sad-cat.gif",
       ],
-      matches: ["*://twitter.com/*", "*://x.com/*", "*://reddit.com/*", "*://instagram.com/*"],
+      matches: [
+        "*://twitter.com/*",
+        "*://*.twitter.com/*",
+        "*://x.com/*",
+        "*://*.x.com/*",
+        "*://reddit.com/*",
+        "*://*.reddit.com/*",
+        "*://instagram.com/*",
+        "*://*.instagram.com/*",
+      ],
     },
   ],
 };

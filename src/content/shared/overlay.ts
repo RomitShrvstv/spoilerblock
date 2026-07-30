@@ -7,15 +7,15 @@ const OVERLAY_CLASS = "spoilerblock-overlay";
 const OVERLAY_STYLES_ID = "spoilerblock-overlay-styles";
 
 const CAT_IMAGES = [
-  chrome.runtime.getURL("public/images/cats/cat-1.png"),
-  chrome.runtime.getURL("public/images/cats/cat-2.png"),
-  chrome.runtime.getURL("public/images/cats/cat-3.png"),
-  chrome.runtime.getURL("public/images/cats/cat-4.png"),
-  chrome.runtime.getURL("public/images/cats/cat-5.png"),
-  chrome.runtime.getURL("public/images/cats/cat-6.png"),
+  chrome.runtime.getURL("public/images/cats/cat-1.gif"),
+  chrome.runtime.getURL("public/images/cats/cat-2.gif"),
+  chrome.runtime.getURL("public/images/cats/cat-3.gif"),
+  chrome.runtime.getURL("public/images/cats/cat-4.gif"),
+  chrome.runtime.getURL("public/images/cats/cat-5.gif"),
+  chrome.runtime.getURL("public/images/cats/cat-6.gif"),
 ];
 
-const SAD_CAT_IMAGE = chrome.runtime.getURL("public/images/cats/sad-cat.png");
+const SAD_CAT_IMAGE = chrome.runtime.getURL("public/images/cats/sad-cat.gif");
 
 const revealedPosts = new WeakSet<HTMLElement>();
 const activeOverlays = new Map<HTMLElement, OverlayState>();
@@ -66,11 +66,15 @@ function injectOverlayStyles(): void {
     }
 
     .${OVERLAY_CLASS}-cat {
-      max-width: 160px;
-      max-height: 160px;
+      max-width: 140px;
+      max-height: 140px;
+      width: auto;
+      height: auto;
       object-fit: contain;
+      border-radius: 12px;
       margin-bottom: 12px;
       transition: all 0.4s ease;
+      flex-shrink: 0;
     }
 
     .${OVERLAY_CLASS}-cat.sad {
